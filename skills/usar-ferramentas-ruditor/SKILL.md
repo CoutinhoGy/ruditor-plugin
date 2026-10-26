@@ -210,9 +210,9 @@ cliente (§12) e `_modelo` (seu nome). Todo argumento vai como texto
 **Pela linha de comando** (a mesma ponte do plugin, Node 18+):
 
 ```
-node bin/ruditor.mjs saude
-node bin/ruditor.mjs listar
-node bin/ruditor.mjs chamar tributacao ncm=07020000 uf=RS regime=Normal --consentimento
+node server/ruditor.mjs saude
+node server/ruditor.mjs listar
+node server/ruditor.mjs chamar tributacao ncm=07020000 uf=RS regime=Normal --consentimento
 ```
 
 **Por HTTP** (sem a ponte): `POST <url>/api/mcp`, uma mensagem JSON-RPC 2.0 por

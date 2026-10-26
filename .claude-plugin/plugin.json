@@ -1,6 +1,6 @@
 {
   "name": "ruditor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "As 24 ferramentas fiscais do Ruditor (ICMS das 27 UFs, IPI, PIS/COFINS, II, IBS/CBS, IS, NCM/CEST/CFOP/CST) por MCP remoto, com a skill de como o Ruditor Arc 1.0 interpreta, audita e decide. Exige token emitido pelo dono do Ruditor.",
   "author": { "name": "CoutinhoGy" },
   "repository": "https://github.com/CoutinhoGy/ruditor-plugin",
@@ -17,7 +17,7 @@
   "mcpServers": {
     "ruditor": {
       "command": "node",
-      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/ruditor.mjs", "mcp"],
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/ruditor.mjs", "mcp"],
       "env": { "RUDITOR_TOKEN": "${user_config.token}" }
     }
   }

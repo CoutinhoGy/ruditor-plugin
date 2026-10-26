@@ -10,7 +10,7 @@ O uso exige um token pessoal, que só o dono do Ruditor emite.
 
 ## Como funciona
 
-- `bin/ruditor.mjs` é a ponte (Node 18 ou mais novo, sem dependências). Ela fala
+- `server/ruditor.mjs` é a ponte (Node 18 ou mais novo, sem dependências). Ela fala
   MCP por stdio com o seu agente e repassa cada mensagem para o servidor do
   Ruditor (`https://srv1920751.hstgr.cloud:8444/api/mcp`).
 - A conexão é TLS contra a CA do Ruditor que está neste repositório
@@ -32,6 +32,18 @@ Ao ativar o plugin, o Claude Code pede o token e o guarda no armazenamento
 seguro (não vai para o `settings.json`). Depois, `/mcp` deve mostrar o servidor
 `ruditor` conectado, e a skill `usar-ferramentas-ruditor` já vem junto.
 
+## Enviar ao claude.ai
+
+Use o `ruditor-plugin.zip` da página
+[Releases](https://github.com/CoutinhoGy/ruditor-plugin/releases/latest). O ZIP
+do botão "Code" do GitHub põe tudo dentro de uma pasta `ruditor-plugin-main/`,
+e o envio não acha o `.claude-plugin/plugin.json`. Para gerar o arquivo certo a
+partir do repositório:
+
+```
+git archive --format=zip -o ruditor-plugin.zip HEAD
+```
+
 ## Outros agentes
 
 Clone o repositório e ponha o token numa variável de ambiente do seu shell
@@ -46,7 +58,7 @@ Codex (`~/.codex/config.toml`):
 ```toml
 [mcp_servers.ruditor]
 command = "node"
-args = ["/caminho/ruditor-plugin/bin/ruditor.mjs", "mcp"]
+args = ["/caminho/ruditor-plugin/server/ruditor.mjs", "mcp"]
 env_vars = ["RUDITOR_TOKEN"]
 ```
 
@@ -58,7 +70,7 @@ levam minutos:
   "mcpServers": {
     "ruditor": {
       "command": "node",
-      "args": ["/caminho/ruditor-plugin/bin/ruditor.mjs", "mcp"],
+      "args": ["/caminho/ruditor-plugin/server/ruditor.mjs", "mcp"],
       "env": { "RUDITOR_TOKEN": "$RUDITOR_TOKEN" },
       "timeout": 900000
     }
@@ -79,10 +91,10 @@ no Gemini CLI, `.opencode/skills/` no opencode).
 A mesma ponte serve de CLI:
 
 ```
-node bin/ruditor.mjs saude
-node bin/ruditor.mjs listar
-node bin/ruditor.mjs chamar consultar_codigo tipo=cfop codigo=5405
-node bin/ruditor.mjs chamar tributacao ncm=07020000 uf=RS regime=Normal --consentimento
+node server/ruditor.mjs saude
+node server/ruditor.mjs listar
+node server/ruditor.mjs chamar consultar_codigo tipo=cfop codigo=5405
+node server/ruditor.mjs chamar tributacao ncm=07020000 uf=RS regime=Normal --consentimento
 ```
 
 `saude` confere TLS, token e protocolo de uma vez. O código de saída é 0 quando
@@ -108,7 +120,7 @@ Oito ferramentas recebem dado de cliente e só rodam com `_consentimento=1`
 ```
 .claude-plugin/plugin.json        manifesto do plugin (pede o token)
 .claude-plugin/marketplace.json   marketplace de um plugin só
-bin/ruditor.mjs                   a ponte MCP e a CLI
+server/ruditor.mjs                a ponte MCP e a CLI (declarada em mcpServers)
 ca/ruditor-malha-ca.crt           certificado público da CA do servidor
 skills/usar-ferramentas-ruditor/  a skill do Ruditor Arc 1.0 e as referências
 ```
