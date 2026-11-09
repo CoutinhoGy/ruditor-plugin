@@ -18,7 +18,13 @@ texto oficial da UF); os estudos, no PDF do autor ou da revista.
 - LC 24/1975 (convênios de ICMS): arts. 1º, 2º e 4º.
   <https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp24.htm>
 - LC 87/1996 (ICMS), LC 123/2006 (Simples), LC 192/2022 (monofasia de
-  combustíveis), LC 214/2025 (IBS/CBS).
+  combustíveis), LC 214/2025 (IBS/CBS), LC 227/2026 (altera a 214).
+- MP 1.399/2026 (IS 2027: alíquotas iniciais × fatores de conversão, efeitos
+  02/02/2027, conversão em lei até 31/12/2026).
+  <https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm>
+- TCU, cálculo da CBS de referência 2027: 11,3468% em 28/10/2026
+  (TC 006.529/2026-7), a fixar por resolução do Senado até 15/12/2026
+  (LC 214/2025, arts. 18 e 347; ADCT art. 130).
 - Resoluções do Senado 22/1989 e 13/2012 (alíquotas interestaduais).
 - Convênio s/nº de 1970 (tabelas de CST e CSOSN) e Convênio ICMS 142/2018 (ST).
 

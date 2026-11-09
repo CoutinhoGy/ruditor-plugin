@@ -34,7 +34,7 @@ conserto e a consequência são diferentes.
 5. **Valores.** `calcular`: base, imposto, ST com MVA, DIFAL. Nunca conta de
    cabeça.
 6. **Federais.** IPI (`consultar_ipi`), PIS/COFINS (monofásico × normal), IS
-   quando cobrado.
+   quando cobrado (tabela 2027 em REG-IS; efeitos 02/02/2027).
 
 ## 3. A direção do erro
 

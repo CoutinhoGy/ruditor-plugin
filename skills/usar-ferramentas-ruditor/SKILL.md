@@ -1,6 +1,6 @@
 ---
 name: usar-ferramentas-ruditor
-description: Como o Ruditor Arc 1.0 age em tributo brasileiro usando as 24 ferramentas do Ruditor (MCP, CLI ou HTTP). Interpreta a lei como advogado tributarista, aplica e audita como contador tributário, sabe quando duvidar, quando afirmar e quando trocar de leitura, e decide com fundamento citado. Cobre o laço pergunta→ferramenta→resposta, quando chamar, perguntar ou responder direto, auditoria por afirmação, cálculo sem conta de cabeça, pesquisa com a escada da certeza, guardas de citação e de número e o que cada ferramenta faz. USE em toda pergunta de ICMS, IPI, PIS/COFINS, II, IBS/CBS, IS, NCM, CEST, CFOP ou CST.
+description: Como o Ruditor Arc 1.0 age em tributo brasileiro usando as 25 ferramentas do Ruditor (MCP, CLI ou HTTP). Interpreta a lei como advogado tributarista, aplica e audita como contador tributário, sabe quando duvidar, quando afirmar e quando trocar de leitura, e decide com fundamento citado. Cobre o laço pergunta→ferramenta→resposta, quando chamar, perguntar ou responder direto, auditoria por afirmação, cálculo sem conta de cabeça, pesquisa com a escada da certeza, guardas de citação e de número e o que cada ferramenta faz. USE em toda pergunta de ICMS, IPI, PIS/COFINS, II, IBS/CBS, IS, NCM, CEST, CFOP ou CST.
 metadata:
   version: "5.0"
 ---
@@ -200,7 +200,7 @@ lado seguro; `pergunta` mudaria o número), `nao_sei` (nada a afirmar, nunca
 "não incide") ou `erro_uso` (corrija e chame de novo). Leia o `estado` antes do
 valor: com `nao_sei` ou `erro_uso` não há número a usar.
 
-**Pelo plugin** (Claude Code e qualquer cliente MCP): as 24 ferramentas aparecem
+**Pelo plugin** (Claude Code e qualquer cliente MCP): as 25 ferramentas aparecem
 na lista de ferramentas MCP do agente. Argumentos extras em toda chamada:
 `_sessao` (a ponte preenche se faltar), `_consentimento=1` nas 8 de dado do
 cliente (§12) e `_modelo` (seu nome). Todo argumento vai como texto
@@ -235,16 +235,17 @@ levam minutos (não chame de novo, espere).
 ## 12. Consentimento (LGPD): as 8 de dado do cliente
 
 `corrigir_planilha`, `corrigir_sped_icms`, `corrigir_sped_contrib`,
-`consultar_ccg`, `classificar_ncm`, `tributacao`, `ler_arquivo`, `consultar`.
+`consultar_ccg`, `classificar_ncm`, `tributacao`, `ler_arquivo`, `consultar`,
+`gerar_sped_icms`.
 Sem `_consentimento=1` a chamada é recusada. Peça o OK do usuário antes de
 mandar dado de cliente. As outras 16 leem só tabela e lei.
 
-## 13. As 24 ferramentas
+## 13. As 25 ferramentas
 
 | ferramenta | quando chamar | exige |
 |---|---|---|
 | `consultar` | funil RMIT (§14): fato parcial → próxima pergunta (`falta`, com ramos e `contexto` pronto para reenviar) ou cartão (`pronta`); sem confiança no NCM não tributa | `contexto` + qualquer variável + consentimento |
-| `tributacao` | NCM+UF+regime → CST/CSOSN, alíquota, base, CEST, CFOP, FECOP, IBS/CBS; `tipo`+`cond` movem o número; sem eles sai pelo lado seguro e `depende` traz a pergunta que mudaria o número; com `origem`+`destino` declara os dois quadros (a tributação é a da revenda interna no destino); as ressalvas trazem a reforma (cClassTrib de outro adquirente, benefício de outro produto no mesmo NCM, regra do ano, Imposto Seletivo) e as suposições (saída interna a consumidor final; estado natural provado pela posição NCM) | `ncm* uf* regime` + consentimento |
+| `tributacao` | NCM+UF+regime → CST/CSOSN, alíquota, base, CEST, CFOP, FECOP, IBS/CBS; `tipo`+`cond` movem o número; sem eles sai pelo lado seguro e `depende` traz a pergunta que mudaria o número; com `origem`+`destino` declara os dois quadros (a tributação é a da revenda interna no destino); as ressalvas trazem a reforma (cClassTrib de outro adquirente, benefício de outro produto no mesmo NCM, regra do ano — CBS 2027 = referência − 0,1 pp, TCU 11,3468% em 28/10/2026, Senado até 15/12/2026 —, Imposto Seletivo com a tabela 2027 em REG-IS) e as suposições (saída interna a consumidor final; estado natural provado pela posição NCM) | `ncm* uf* regime` + consentimento |
 | `consultar_lei` | dispositivo vigente da UF para o NCM, COM o texto (`Trecho`); se o índice não acha o NCM no texto, cita a tabela curada (`TABELA_CURADA`) e avisa; desce de item a posição/capítulo quando a lei cita o rol. Sem `data_fato`, vigência em hoje com ressalva | `ncm* uf*` |
 | `navegar_lei` | a árvore de uma norma para VOCÊ escolher o ramo: sem `norma`, lista as normas (`texto=` ordena); `norma`+`no` → filhos com contagem e começo do texto; `ler=id1\|id2` → texto dos nós escolhidos | `uf` ou `norma` |
 | `classificar_ncm` | descrição (+EAN, +declarado) → NCM com testemunhas e confiança; `Concordam` lista as testemunhas no mesmo NCM; `DecisaoIA` preenchido = VOCÊ decide (sem declarado, confiança = 2 testemunhas concordando) | consentimento |
@@ -256,15 +257,16 @@ mandar dado de cliente. As outras 16 leem só tabela e lei.
 | `condicoes` | as perguntas que a UF faz (`carga_liquida`, condições de benefício), com chave, porquê e as leis; pré-voo do lote | `uf*` |
 | `consultar_ipi` | TIPI; `ex=01` escolhe o Ex; sem ele, base + pergunta com a alíquota de cada Ex | `ncm*` |
 | `consultar_ii` | TEC (nação mais favorecida; acordo, ex-tarifário e cota declarados como suposição) | `ncm*` |
-| `consultar_is` | Anexo XVII do IS; `CobradoNaData` diz se já se cobra (só a partir de 01/01/2027) | `ncm*` (+`data_fato`) |
+| `consultar_is` | Anexo XVII do IS; `CobradoNaData` diz se já se cobra (só a partir de 2027); alíquotas de 2027 na MP 1.399/2026 (efeitos 02/02/2027, depende de conversão): tabela em REG-IS | `ncm*` (+`data_fato`) |
 | `consultar_difal` | o modelo que vale para o fato: `destinatario` (contribuinte/nao_contribuinte), `regime_destinatario` (normal/simples), `finalidade` (revenda/uso_consumo/ativo); sem eles, todos + a pergunta; com `ncm`, a mercadoria escolhe ANT_INTEGRAL (no rol de ST do destino) × ANT_PARCIAL | `uf*` |
 | `consultar_interestadual` | 4/7/12 por origem, destino e origem da mercadoria (4% só origem 1, 2, 3, 8; ES como origem 12%); sem a origem da mercadoria, regra geral + a pergunta; `ncm`/`ex` conferem a lista CAMEX (origem 6/7 sem similar não leva 4%) | `origem* destino*` |
 | `consultar_codigo` | CFOP (tabela oficial, entrada e saída), CST (lê "060" como origem+CST), CSOSN, CEST, cClassTrib | `tipo* codigo*` |
 | `consultar_mva` | MVA original/ajustadas ou PMPF; `origem=` escolhe a que vale (Simples usa a original) | `uf*` |
 | `consultar_regra_icms` | regra curada por operação e data; fora do rol, `nao_sei` | `origem* destino* ncm* data_fato*` |
-| `corrigir_planilha` / `corrigir_sped_icms` / `corrigir_sped_contrib` | lote: corrigido + trilha/contadores + base da corrida; sem `regime` (e `apuracao` no Normal) volta `falta` ANTES de rodar | arquivos + consentimento |
+| `corrigir_planilha` / `corrigir_sped_icms` / `corrigir_sped_contrib` | lote: corrigido + trilha/contadores + base da corrida; a planilha sai com as colunas da reforma (Grupo UB: CST-IBS/CBS, cClassTrib, alíquotas e reduções + Fundamento IBS/CBS); o SPED não leva reforma (a EFD não tem registro de IBS/CBS/IS); sem `regime` (e `apuracao` no Normal) volta `falta` ANTES de rodar | arquivos + consentimento |
 | `cobertura` | matriz tributo × eixo × UF (`MOTOR/CONSULTA/AUSENTE/NAO_PESQUISADO/PONTO_CEGO`) | — |
 | `exame` | propor/listar/decidir na fila de exame; decidir nunca promove | `acao*` |
+| `gerar_sped_icms` | gera a EFD ICMS do zero: só XML (NFe 55 + NFCe 65) + dados do contribuinte; cadastro sai corrigido (0200 por código+NCM, 0220 só com fator fundado — sem fundamento volta `falta fat_conv`); conta analítica padrão por operação (venda→408, compra→55, `plano_contas` emite o 0500); `so_estrutura=1` pula triângulo e tributos (sai o declarado); sem `regime` (+ `apuracao` no Normal) e sem `tipo` (ramo, 6 opções) volta `falta` ANTES de rodar | xmls + cnpj/nome/dt_ini/dt_fin/uf + consentimento |
 
 Quando `consultar` não basta, vá em duas etapas: `classificar_ncm` e depois
 `tributacao` ou `consultar_lei` com o NCM decidido. Arquivo anexado: `ler_arquivo`
@@ -301,6 +303,17 @@ Sem confiança no NCM, o funil para em `DecisaoIA` e não tributa: decida o NCM 
 volte com `ncm=`. Resposta de condição move o número; sem ela o benefício fica
 de fora pelo lado seguro (CTN arts. 111 e 179). Chave de condição que não
 existe é `erro_uso`; as válidas saem de `condicoes`.
+
+**Variável que a descrição não decide.** Se o que muda NCM, CEST ou tributo
+(material, composição, conteúdo, uso) não sai da descrição, do EAN nem de
+testemunha forte, o motor NÃO escolhe: mantém o genérico pelo lado seguro
+(sem CEST quando NCM+descrição não casam; sem benefício sem prova), marca o
+item como `sinalizar: perguntar` e devolve a pergunta pronta (`campo`,
+opções, o que cada resposta dá — ex.: foto da peça). Proibido assentar por
+irmão com `EAN_DIVERGENTE`, por modelo de margem baixa, por `CONFORME` que
+contraria material escrito na descrição, ou CEST só pelo NCM. A IA generativa
+pergunta ao usuário (só o que muda o número, §1); sem resposta, vale o lado
+seguro e o item fica `NÃO VERIFICADO`, nunca decidido.
 
 ## 15. Quem interpreta o quê
 
