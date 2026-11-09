@@ -257,7 +257,7 @@ mandar dado de cliente. As outras 16 leem só tabela e lei.
 | `condicoes` | as perguntas que a UF faz (`carga_liquida`, condições de benefício), com chave, porquê e as leis; pré-voo do lote | `uf*` |
 | `consultar_ipi` | TIPI; `ex=01` escolhe o Ex; sem ele, base + pergunta com a alíquota de cada Ex | `ncm*` |
 | `consultar_ii` | TEC (nação mais favorecida; acordo, ex-tarifário e cota declarados como suposição) | `ncm*` |
-| `consultar_is` | Anexo XVII do IS; `CobradoNaData` diz se já se cobra (só a partir de 2027); alíquotas de 2027 na MP 1.399/2026 (efeitos 02/02/2027, depende de conversão): tabela em REG-IS | `ncm*` (+`data_fato`) |
+| `consultar_is` | Anexo XVII do IS; `CobradoNaData` diz se já se cobra (só a partir de 2027); `Aliquota` traz a final 2027 (MP 1.399/2026, efeitos 02/02/2027, depende de conversão) | `ncm*` (+`data_fato`) |
 | `consultar_difal` | o modelo que vale para o fato: `destinatario` (contribuinte/nao_contribuinte), `regime_destinatario` (normal/simples), `finalidade` (revenda/uso_consumo/ativo); sem eles, todos + a pergunta; com `ncm`, a mercadoria escolhe ANT_INTEGRAL (no rol de ST do destino) × ANT_PARCIAL | `uf*` |
 | `consultar_interestadual` | 4/7/12 por origem, destino e origem da mercadoria (4% só origem 1, 2, 3, 8; ES como origem 12%); sem a origem da mercadoria, regra geral + a pergunta; `ncm`/`ex` conferem a lista CAMEX (origem 6/7 sem similar não leva 4%) | `origem* destino*` |
 | `consultar_codigo` | CFOP (tabela oficial, entrada e saída), CST (lê "060" como origem+CST), CSOSN, CEST, cClassTrib | `tipo* codigo*` |
